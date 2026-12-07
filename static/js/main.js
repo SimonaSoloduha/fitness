@@ -284,19 +284,48 @@ jQuery(document).ready(function($) {
 
     var popoverCooldown = false;
 
+    var POPOVER_COOLDOWN_MS = 40000;  // пауза между показами
+    var POPOVER_MAX_PER_DAY = 3;      // максимум показов в день
+
+    function getTodayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    }
+
     function showPopover() {
-        var lastShown = localStorage.getItem('yandex_popover_time');
+        if (popoverCooldown) return;
+
         var now = Date.now();
+        var today = getTodayKey();
+        var lastShown = 0, shownDate = '', shownCount = 0;
 
-        if (!popoverCooldown && (!lastShown || (now - lastShown > 40000))) {
-            $('.payment-hover-popover').addClass('is-active').removeClass('is-closed');
+        try {
+            lastShown  = parseInt(localStorage.getItem('yandex_popover_time'), 10) || 0;
+            shownDate  = localStorage.getItem('yandex_popover_date');
+            shownCount = parseInt(localStorage.getItem('yandex_popover_count'), 10) || 0;
+        } catch (e) {}
+
+        // новый день: счётчик обнуляется
+        if (shownDate !== today) shownCount = 0;
+
+        // лимит на сегодня исчерпан
+        if (shownCount >= POPOVER_MAX_PER_DAY) return;
+
+        // пауза между показами ещё не прошла
+        if (now - lastShown <= POPOVER_COOLDOWN_MS) return;
+
+        $('.payment-hover-popover').addClass('is-active').removeClass('is-closed');
+
+        try {
             localStorage.setItem('yandex_popover_time', now);
-            popoverCooldown = true;
+            localStorage.setItem('yandex_popover_date', today);
+            localStorage.setItem('yandex_popover_count', shownCount + 1);
+        } catch (e) {}
 
-            setTimeout(function() {
-                popoverCooldown = false;
-            }, 40000);
-        }
+        popoverCooldown = true;
+        setTimeout(function() {
+            popoverCooldown = false;
+        }, POPOVER_COOLDOWN_MS);
     }
 
     // 1. Для ПК: Наведение мыши (mouseenter)
