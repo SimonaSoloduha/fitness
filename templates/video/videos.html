@@ -11,11 +11,13 @@
 
 <div class="site-section" id="classes-section">
     <div class="container">
-        <div class="row justify-content-center text-center mb-5 mt-5">
-            <div class="col-md-8  section-heading">
-                <span class="subheading">{% trans 'HOME FITNESS. Simona Soloduha.' %}</span>
-                <p>{% trans 'Начните с бесплатных' %}</p>
-            </div>
+        <!-- 1. SEO СЕКЦИЯ: ГЛАВНЫЙ ЗАГОЛОВОК H1 -->
+        <div class="text-center mb-4 mt-4">
+            <span class="badge apple-badge text-uppercase mb-2">{% trans 'СЛОЖННЫЕ ТРЕНИРОВКИ' %}</span>
+            <h1 class="display-5 fw-bold text-dark mb-2">{% trans 'ВЫБРАТЬ ТРЕНИРОВКУ' %}</h1>
+            <p class="text-muted fs-6 max-w-700 mx-auto">
+                {% trans 'Воспользуйтесь фильтром и выберите ренировку для себя на сегодня' %}
+            </p>
         </div>
         {% include "video/table_videos.html" %}
     </div>

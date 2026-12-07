@@ -39,15 +39,25 @@
                             <div class="text-start small text-muted border-top border-bottom py-2 mb-3" style="font-size: 0.8rem; line-height: 1.6;">
                                 <div class="mb-1"><span class="text-dark font-weight-bold">График:</span> {{ payment_subscription.schedule }}</div>
                                 <div><span class="text-dark font-weight-bold">Результат:</span> {{ payment_subscription.result }}</div>
+                                <div><span class="text-dark font-weight-bold">Доступ на:</span> 6 месяцев</div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="card-bottom-content text-center pt-2 mt-auto">
+                    <div class="card-bottom-content text-center pt-1 mt-auto">
+
+                        <!-- Новогодний бонус -->
+                        <div class="d-flex align-items-center justify-content-center mb-3 py-2 px-3"
+                             style="background-color: #A32D2D; color: #fff; border-radius: 50px; font-size: 0.7rem; letter-spacing: 1.2px; font-weight: 600; line-height: 1.3; gap: 8px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+                            <span>{% trans 'БОНУС: 200+ сложных тренировок' %}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none;" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/></svg>
+                        </div>
+
                         <!-- Основная оплата в РФ -->
                         <div class="price-box mb-3">
                             <div class="h4 font-weight-bold mb-0 text-dark" style="letter-spacing: 0.5px;">
-                                {{ payment_subscription.price_month_sale }} <span style="font-size: 0.85rem; font-weight: normal;">₽ / мес</span>
+                                {{ payment_subscription.price_month_sale }} <span style="font-size: 0.85rem; font-weight: normal;">₽</span>
                             </div>
                             <div class="text-muted small" style="font-size: 0.75rem; text-decoration: line-through; opacity: 0.7;">
                                 {{ payment_subscription.price_month }} ₽
