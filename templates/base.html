@@ -106,7 +106,7 @@
                             <li class="d-inline-block"><a href="{% url 'timetable' %}" class="nav-link text-dark">{% trans 'Все программы' %}</a></li>
 
                             {% if user.is_authenticated %}
-                            <li class="d-inline-block"><a href="{% url 'all' %}" class="nav-link text-dark">{% trans 'ВСЕ ТРЕНИРОВКИ' %}</a></li>
+                            <li class="d-inline-block"><a href="{% url 'all' %}" class="nav-link text-dark">{% trans '200+ ТРЕНИРОВОК' %}</a></li>
                             <li class="d-inline-block"><a href="{% url 'logout_fitness' %}" class="nav-link text-muted">{% trans 'Выход' %}</a></li>
                             {% else %}
                             <li class="d-inline-block"><a href="{% url 'login_fitness' %}" class="nav-link text-dark font-weight-bold">{% trans 'Вход' %}</a></li>

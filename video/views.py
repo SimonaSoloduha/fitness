@@ -11,9 +11,9 @@ from video.models import FitVideo, TIME_CHOICES, Trainer, Timetable
 class AllVideos(ListView):
     def get(self, request):
         fit_videos = FitVideo.objects.filter(trainer__first_name='Simona').order_by('-created_at')
-        times = list(zip(*TIME_CHOICES))[0]
-        types = list(zip(*CHOICES_TYPES))[0]
-        body_parts = list(zip(*CHOICES_BODY_PARTS))[0]
+        times = list(zip(*TIME_CHOICES))[1]
+        types = list(zip(*CHOICES_TYPES))[1]
+        body_parts = list(zip(*CHOICES_BODY_PARTS))[1]
         trainer_choices = Trainer.objects.order_by('-first_name')
 
         context = {
