@@ -1,7 +1,7 @@
 from django.http import JsonResponse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic.detail import DetailView
-from datetime import timedelta
+from dateutil.relativedelta import relativedelta
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.shortcuts import redirect, render
@@ -119,8 +119,8 @@ def register_user_with_subscription(request):
                 user = User.objects.filter(email=email).first() or User.objects.filter(username=email).first()
 
                 now = timezone.now()
-                one_year_later = now + timedelta(days=365)
-                expire_date_formatted = one_year_later.strftime("%d.%m.%Y")
+                six_months_later = now + relativedelta(months=6)
+                expire_date_formatted = six_months_later.strftime("%d.%m.%Y")
 
                 generated_password = None
 
@@ -139,7 +139,7 @@ def register_user_with_subscription(request):
                 SubscriptionFitnessVideo.objects.create(
                     user=user,
                     data_start=now,
-                    data_finish=one_year_later,
+                    data_finish=six_months_later,
                     active=True,
                     sub_type=sub_type
                 )
