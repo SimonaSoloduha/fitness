@@ -8,37 +8,53 @@ from video.forms import CHOICES_TYPES, CHOICES_BODY_PARTS
 from video.models import FitVideo, TIME_CHOICES, Trainer, Timetable
 
 
-# class AllVideos(ListView):
-#     def get(self, request):
-#         fit_videos = FitVideo.objects.filter(trainer__first_name='Simona').order_by('-created_at')
-#         times = list(zip(*TIME_CHOICES))[1]
-#         types = list(zip(*CHOICES_TYPES))[1]
-#         body_parts = list(zip(*CHOICES_BODY_PARTS))[1]
-#         trainer_choices = Trainer.objects.order_by('-first_name')
-#
-#         context = {
-#             'fit_videos': fit_videos,
-#             'trainer_choices': trainer_choices,
-#             'times': times,
-#             'types': types,
-#             'body_parts': body_parts,
-#         }
-#         return render(request, 'video/videos.html', context)
 class AllVideos(ListView):
     def get(self, request):
-        fit_videos = FitVideo.objects.filter(
-            trainer__first_name='Simona'
-        ).order_by('-created_at')
+        user = request.user
 
-        context = {
-            'fit_videos': fit_videos,
-            'trainer_choices': Trainer.objects.order_by('-first_name'),
-            'times': TIME_CHOICES,
-            'types': CHOICES_TYPES,
-            'body_parts': CHOICES_BODY_PARTS,
-        }
+        if user.is_authenticated:
+            try:
+                subscription = SubscriptionFitnessVideo.objects.filter(
+                    user=user,
+                    active=True
+                )
+                sub_types = subscription.values_list('sub_type', flat=True)
+
+                if sub_types:
+
+                    if sub_types[0] == 'type_00':
+                        sub_types_all = ['type_01', 'type_02', 'type_03', 'type_04', 'type_05']
+                        timetables = Timetable.objects.filter(sub_bay_type__in=sub_types_all).order_by('-id')
+                    else:
+                        timetables = Timetable.objects.filter(sub_bay_type__in=sub_types)
+                else:
+                    timetables = Timetable.objects.none()
+
+            except SubscriptionFitnessVideo.DoesNotExist:
+                timetables = Timetable.objects.none()
+        else:
+            timetables = Timetable.objects.none()
+
+        if timetables:
+            fit_videos = FitVideo.objects.filter(
+                trainer__first_name='Simona'
+            ).order_by('-created_at')
+
+            context = {
+                'fit_videos': fit_videos,
+                'times': TIME_CHOICES,
+                'types': CHOICES_TYPES,
+                'body_parts': CHOICES_BODY_PARTS,
+            }
+        else:
+            context = {
+                'times': TIME_CHOICES,
+                'types': CHOICES_TYPES,
+                'body_parts': CHOICES_BODY_PARTS,
+            }
 
         return render(request, 'video/videos.html', context)
+
 
 class Timetables(ListView):
     def get(self, request):
@@ -46,7 +62,6 @@ class Timetables(ListView):
         payment_subscriptions = PaymentSubscription.objects.all().order_by('-id')
 
         user = request.user
-        date = datetime.now()
         if user.is_authenticated:
             try:
                 subscription = SubscriptionFitnessVideo.objects.filter(
