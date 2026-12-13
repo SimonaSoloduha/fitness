@@ -1,7 +1,348 @@
+/* ==========================================================
+   SIMONA SOLODUHA — ROYAL CHRISTMAS
+   Animated reindeer, luxury ornaments and sparkles
+   ========================================================== */
 
-/* ----------------------------------------------------------
-   SMALL GOLD TWINKLES AROUND THE ORNAMENTS
-   ---------------------------------------------------------- */
+#ny-decor {
+    --ny-safe-top: 170px;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    overflow: hidden;
+    pointer-events: none !important;
+    user-select: none;
+}
+
+#ny-decor,
+#ny-decor * {
+    pointer-events: none !important;
+}
+
+
+/* ==========================================================
+   REINDEER AND SLEIGH
+   ========================================================== */
+
+.ny-sleigh {
+    position: absolute;
+    top: calc(var(--ny-safe-top) + 38px);
+    left: 0;
+
+    width: min(620px, 68vw);
+
+    opacity: 0;
+    transform: translateX(-120%);
+
+    z-index: 2;
+
+    will-change: transform, opacity;
+
+    filter: drop-shadow(
+        0 5px 9px rgba(83, 47, 21, .22)
+    );
+}
+
+.ny-sleigh img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+    outline: 0;
+}
+
+.ny-sleigh.is-flying {
+    animation: ny-sleigh-cross 14s linear forwards;
+}
+
+@keyframes ny-sleigh-cross {
+    0% {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+
+    7% {
+        opacity: 1;
+    }
+
+    91% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(calc(100vw + 120%));
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================================
+   FIVE LUXURY CHRISTMAS BAUBLES
+   ========================================================== */
+
+.ny-ornaments {
+    position: absolute;
+
+    top: calc(var(--ny-safe-top) + 5px);
+    right: 3.5%;
+
+    width: 310px;
+    height: 245px;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+.ny-bauble {
+    position: absolute;
+
+    top: 0;
+    left: var(--ny-x);
+
+    width: var(--ny-size);
+    height: calc(var(--ny-drop) + var(--ny-size) + 5px);
+
+    transform-origin: 50% 0;
+
+    animation:
+        ny-bauble-swing var(--ny-duration, 5s)
+        ease-in-out infinite;
+
+    animation-delay: var(--ny-delay, 0s);
+
+    will-change: transform;
+}
+
+
+/* Suspension cord */
+
+.ny-bauble__cord {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 1.5px;
+    height: var(--ny-drop);
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        rgba(120, 81, 35, .85),
+        #f4dfad 55%,
+        #9b713a
+    );
+
+    box-shadow: 0 0 2px rgba(255, 230, 180, .55);
+}
+
+
+/* Metal cap */
+
+.ny-bauble__cap {
+    position: absolute;
+
+    top: calc(var(--ny-drop) - 5px);
+    left: 50%;
+
+    width: 15px;
+    height: 9px;
+
+    transform: translateX(-50%);
+
+    border: 1px solid rgba(255, 239, 195, .65);
+    border-radius: 3px 3px 1px 1px;
+
+    background: linear-gradient(
+        90deg,
+        #80602e,
+        #f8e1a5 35%,
+        #b17c34 70%,
+        #715022
+    );
+
+    z-index: 2;
+}
+
+
+/* Bauble sphere */
+
+.ny-bauble__sphere {
+    position: absolute;
+
+    top: var(--ny-drop);
+    left: 50%;
+
+    display: block;
+
+    width: var(--ny-size);
+    height: var(--ny-size);
+
+    transform: translateX(-50%);
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 244, 215, .72);
+    border-radius: 50%;
+
+    box-shadow:
+        inset -5px -7px 11px rgba(54, 31, 15, .22),
+        inset 4px 4px 9px rgba(255, 255, 255, .48),
+        0 4px 10px rgba(59, 39, 18, .16);
+}
+
+.ny-bauble__sphere::before {
+    content: "";
+
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid rgba(255, 245, 220, .43);
+    border-radius: 50%;
+}
+
+.ny-bauble__sphere::after {
+    content: "";
+
+    position: absolute;
+
+    top: 13%;
+    left: 20%;
+
+    width: 18%;
+    height: 34%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, .82),
+        rgba(255, 255, 255, 0)
+    );
+
+    filter: blur(1px);
+}
+
+
+/* ==========================================================
+   GOLD
+   ========================================================== */
+
+.ny-bauble--gold .ny-bauble__sphere {
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 246, 213, .13) 0 2px,
+            rgba(111, 69, 24, .08) 2px 4px
+        ),
+        radial-gradient(
+            circle at 29% 23%,
+            #fffbe8 0%,
+            #f3d992 20%,
+            #c28b3c 53%,
+            #81501f 82%,
+            #563715 100%
+        );
+}
+
+
+/* ==========================================================
+   ROSE GOLD
+   ========================================================== */
+
+.ny-bauble--rose .ny-bauble__sphere {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 244, 236, .12) 0 2px,
+            rgba(101, 48, 47, .07) 2px 4px
+        ),
+        radial-gradient(
+            circle at 29% 23%,
+            #fff3e9 0%,
+            #e7b9a8 22%,
+            #bd8176 55%,
+            #854e4b 84%,
+            #573338 100%
+        );
+}
+
+
+/* ==========================================================
+   RUBY
+   ========================================================== */
+
+.ny-bauble--ruby .ny-bauble__sphere {
+    background:
+        radial-gradient(
+            circle at 29% 23%,
+            #ffe6d7 0%,
+            #cf6253 19%,
+            #9b2930 57%,
+            #64131f 86%,
+            #3e1019 100%
+        );
+}
+
+
+/* ==========================================================
+   CHAMPAGNE
+   ========================================================== */
+
+.ny-bauble--champagne .ny-bauble__sphere {
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, .16) 0 2px,
+            rgba(108, 78, 40, .08) 2px 4px
+        ),
+        radial-gradient(
+            circle at 29% 23%,
+            #fffdf2 0%,
+            #e9d8b2 24%,
+            #bea06c 58%,
+            #80613d 86%,
+            #5c452d 100%
+        );
+}
+
+
+/* ==========================================================
+   ICE BLUE
+   ========================================================== */
+
+.ny-bauble--ice .ny-bauble__sphere {
+    background:
+        radial-gradient(
+            circle at 29% 23%,
+            #ffffff 0%,
+            #dceaf2 23%,
+            #9db8c9 58%,
+            #637f96 85%,
+            #40576d 100%
+        );
+}
+
+
+/* ==========================================================
+   SWINGING ANIMATION
+   ========================================================== */
+
+@keyframes ny-bauble-swing {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+
+/* ==========================================================
+   GOLDEN SPARKLES
+   ========================================================== */
 
 .ny-ornament-sparkles {
     position: absolute;
@@ -10,13 +351,18 @@
 
 .ny-twinkle {
     position: absolute;
+
     width: 7px;
     height: 7px;
+
     border-radius: 50%;
+
     background: #fff4d2;
+
     box-shadow:
         0 0 5px 2px rgba(255, 225, 160, .78),
         0 0 13px 4px rgba(218, 172, 91, .35);
+
     animation: ny-twinkle 2.8s ease-in-out infinite;
 }
 
@@ -29,16 +375,20 @@
 .ny-twinkle--two {
     top: 114px;
     left: 164px;
+
     width: 5px;
     height: 5px;
+
     animation-delay: -1.4s;
 }
 
 .ny-twinkle--three {
     top: 12px;
     right: 8px;
+
     width: 4px;
     height: 4px;
+
     animation-delay: -.9s;
 }
 
@@ -47,17 +397,20 @@
         opacity: .25;
         transform: scale(.65);
     }
+
     50% {
         opacity: 1;
         transform: scale(1.35);
     }
 }
 
-/* ----------------------------------------------------------
-   RESPONSIVE: smaller ornaments and sleigh on phones
-   ---------------------------------------------------------- */
+
+/* ==========================================================
+   MOBILE AND TABLET
+   ========================================================== */
 
 @media (max-width: 700px) {
+
     .ny-sleigh {
         top: calc(var(--ny-safe-top) + 34px);
         width: 92vw;
@@ -66,20 +419,26 @@
     .ny-ornaments {
         top: calc(var(--ny-safe-top) + 3px);
         right: 1%;
+
         transform: scale(.62);
         transform-origin: top right;
     }
 }
 
 @media (max-width: 380px) {
+
     .ny-ornaments {
         transform: scale(.52);
     }
 }
 
-/* При системной настройке reduced motion шары остаются статичными,
-   а движущаяся GIF-упряжка не добавляется скриптом. */
+
+/* ==========================================================
+   ACCESSIBILITY
+   ========================================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
     .ny-bauble,
     .ny-twinkle {
         animation: none !important;

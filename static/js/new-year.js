@@ -1,26 +1,57 @@
 (() => {
     'use strict';
 
-    // Защита от повторной инициализации
-    if (window.__simonaNewYearDecorInitialized) return;
-    window.__simonaNewYearDecorInitialized = true;
+    /* ==========================================
+       SIMONA SOLODUHA — ROYAL CHRISTMAS
+       Reindeer, sleigh, baubles and gold sparkles
+       ========================================== */
 
     const REINDEER_GIF = '/static/images/christmas-reindeer.gif';
 
-    const REDUCED_MOTION = window.matchMedia &&
+    // Не запускаем декор повторно
+    if (window.__simonaNewYearDecorInitialized) return;
+
+    window.__simonaNewYearDecorInitialized = true;
+
+    const reducedMotion = window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Создание ёлочного шара
-    function createBauble({ tone, x, drop, size, delay, duration }) {
+
+    /* ==========================================
+       CREATE CHRISTMAS BAUBLE
+       ========================================== */
+
+    function createBauble(config) {
+
         const bauble = document.createElement('div');
 
-        bauble.className = `ny-bauble ny-bauble--${tone}`;
+        bauble.className =
+            'ny-bauble ny-bauble--' + config.tone;
 
-        bauble.style.setProperty('--ny-x', `${x}px`);
-        bauble.style.setProperty('--ny-drop', `${drop}px`);
-        bauble.style.setProperty('--ny-size', `${size}px`);
-        bauble.style.setProperty('--ny-delay', `${delay}s`);
-        bauble.style.setProperty('--ny-duration', `${duration}s`);
+        bauble.style.setProperty(
+            '--ny-x',
+            config.x + 'px'
+        );
+
+        bauble.style.setProperty(
+            '--ny-drop',
+            config.drop + 'px'
+        );
+
+        bauble.style.setProperty(
+            '--ny-size',
+            config.size + 'px'
+        );
+
+        bauble.style.setProperty(
+            '--ny-delay',
+            config.delay + 's'
+        );
+
+        bauble.style.setProperty(
+            '--ny-duration',
+            config.duration + 's'
+        );
 
         bauble.innerHTML = `
             <span class="ny-bauble__cord"></span>
@@ -31,27 +62,35 @@
         return bauble;
     }
 
-    // Определяем нижнюю границу меню и уведомлений
+
+    /* ==========================================
+       DETECT HEADER AND MENU HEIGHT
+       ========================================== */
+
     function getSafeTop() {
+
         const selectors = [
             'header',
             '.site-header',
             '#header',
             '.navbar',
             '.announcement-bar',
-            '.alert'
+            '.alert',
+            '[role="alert"]'
         ];
 
         let bottom = 0;
 
         const elements = document.querySelectorAll(
-            selectors.join(',')
+            selectors.join(', ')
         );
 
-        elements.forEach((element) => {
+        elements.forEach(element => {
+
             const rect = element.getBoundingClientRect();
             const style = window.getComputedStyle(element);
 
+            // Игнорируем невидимые элементы и элементы вне экрана
             if (
                 rect.width < window.innerWidth * 0.5 ||
                 rect.height < 1 ||
@@ -65,45 +104,84 @@
             }
 
             bottom = Math.max(bottom, rect.bottom);
+
         });
 
+        // Минимальный отступ от верхней части страницы
         return Math.max(
             155,
             Math.min(290, Math.ceil(bottom + 14))
         );
     }
 
-    function init() {
-        if (!document.body || document.getElementById('ny-decor')) {
-            return;
-        }
 
-        // Общий декоративный слой
+    /* ==========================================
+       INITIALIZATION
+       ========================================== */
+
+    function initNewYearDecor() {
+
+        if (!document.body) return;
+
+        if (document.getElementById('ny-decor')) return;
+
+
+        /* --------------------------------------
+           MAIN DECOR CONTAINER
+           -------------------------------------- */
+
         const decor = document.createElement('div');
 
         decor.id = 'ny-decor';
+
         decor.setAttribute('aria-hidden', 'true');
 
-        // Олени и сани из анимированного GIF
+
+        /* --------------------------------------
+           REINDEER AND SLEIGH
+           -------------------------------------- */
+
         const sleigh = document.createElement('div');
 
         sleigh.className = 'ny-sleigh';
 
         const reindeerImage = document.createElement('img');
 
-        reindeerImage.src = `${REINDEER_GIF}?v=2`;
+        reindeerImage.src = REINDEER_GIF;
+
         reindeerImage.alt = '';
+
         reindeerImage.draggable = false;
+
         reindeerImage.decoding = 'async';
+
+        // Контроль загрузки GIF
+        reindeerImage.addEventListener('error', () => {
+
+            console.error(
+                'Christmas reindeer GIF not found:',
+                REINDEER_GIF
+            );
+
+            sleigh.remove();
+
+        }, { once: true });
 
         sleigh.appendChild(reindeerImage);
 
-        // Пять шаров Royal Christmas
+
+        /* --------------------------------------
+           FIVE ROYAL CHRISTMAS BAUBLES
+           -------------------------------------- */
+
         const ornaments = document.createElement('div');
 
         ornaments.className = 'ny-ornaments';
 
-        const baubles = [
+
+        const baubleConfigs = [
+
+            // Золотой
             {
                 tone: 'gold',
                 x: 4,
@@ -112,6 +190,8 @@
                 delay: -0.5,
                 duration: 4.8
             },
+
+            // Розовое золото
             {
                 tone: 'rose',
                 x: 62,
@@ -120,6 +200,8 @@
                 delay: -1.4,
                 duration: 5.3
             },
+
+            // Рубиновый
             {
                 tone: 'ruby',
                 x: 124,
@@ -128,6 +210,8 @@
                 delay: -2.0,
                 duration: 4.6
             },
+
+            // Шампань
             {
                 tone: 'champagne',
                 x: 184,
@@ -136,6 +220,8 @@
                 delay: -0.9,
                 duration: 5.1
             },
+
+            // Голубой с серебристым отливом
             {
                 tone: 'ice',
                 x: 244,
@@ -144,13 +230,23 @@
                 delay: -2.6,
                 duration: 4.9
             }
+
         ];
 
-        baubles.forEach((config) => {
-            ornaments.appendChild(createBauble(config));
+
+        baubleConfigs.forEach(config => {
+
+            const bauble = createBauble(config);
+
+            ornaments.appendChild(bauble);
+
         });
 
-        // Золотые мерцающие блики
+
+        /* --------------------------------------
+           GOLDEN SPARKLES
+           -------------------------------------- */
+
         const sparkles = document.createElement('div');
 
         sparkles.className = 'ny-ornament-sparkles';
@@ -163,7 +259,12 @@
 
         ornaments.appendChild(sparkles);
 
-        if (!REDUCED_MOTION) {
+
+        /* --------------------------------------
+           ADD ELEMENTS TO PAGE
+           -------------------------------------- */
+
+        if (!reducedMotion) {
             decor.appendChild(sleigh);
         }
 
@@ -171,12 +272,20 @@
 
         document.body.appendChild(decor);
 
-        // Размещаем декор ниже меню
+
+        /* ======================================
+           SAFE POSITION BELOW WEBSITE MENU
+           ====================================== */
+
         function updateSafeTop() {
+
+            const safeTop = getSafeTop();
+
             decor.style.setProperty(
                 '--ny-safe-top',
-                `${getSafeTop()}px`
+                safeTop + 'px'
             );
+
         }
 
         updateSafeTop();
@@ -184,23 +293,59 @@
         window.requestAnimationFrame(updateSafeTop);
 
         window.setTimeout(updateSafeTop, 350);
+
         window.setTimeout(updateSafeTop, 1000);
 
+
+        // Обновление позиции при изменении размера
         let resizeFrame = null;
 
         window.addEventListener('resize', () => {
+
             if (resizeFrame) {
                 window.cancelAnimationFrame(resizeFrame);
             }
 
-            resizeFrame = window.requestAnimationFrame(updateSafeTop);
+            resizeFrame = window.requestAnimationFrame(
+                updateSafeTop
+            );
+
         }, { passive: true });
 
-        if (REDUCED_MOTION) return;
 
-        // Запуск пролёта оленей
+        // Обновление при прокрутке, включая sticky-меню
+        let scrollFrame = null;
+
+        window.addEventListener('scroll', () => {
+
+            if (scrollFrame) {
+                window.cancelAnimationFrame(scrollFrame);
+            }
+
+            scrollFrame = window.requestAnimationFrame(
+                updateSafeTop
+            );
+
+        }, { passive: true });
+
+
+        /* ======================================
+           REINDEER FLIGHT ANIMATION
+           ====================================== */
+
+        if (reducedMotion) return;
+
+
         function launchSleigh() {
+
+            // Не запускаем анимацию в скрытой вкладке
             if (document.hidden) return;
+
+            // Если GIF не загрузился — не запускаем
+            if (!reindeerImage.complete ||
+                reindeerImage.naturalWidth === 0) {
+                return;
+            }
 
             sleigh.classList.remove('is-flying');
 
@@ -208,39 +353,64 @@
             void sleigh.offsetWidth;
 
             sleigh.classList.add('is-flying');
+
         }
 
-        // Повторный запуск через 55–75 секунд
+
+        /* ======================================
+           REPEAT FLIGHT EVERY 55–75 SECONDS
+           ====================================== */
+
         function scheduleNextSleigh() {
+
             const delay = 55000 + Math.random() * 20000;
 
             window.setTimeout(() => {
+
                 if (!document.hidden) {
                     launchSleigh();
                 }
 
                 scheduleNextSleigh();
+
             }, delay);
+
         }
 
-        // Первый пролёт через 6 секунд
+
+        /* ======================================
+           FIRST FLIGHT AFTER 6 SECONDS
+           ====================================== */
+
         window.setTimeout(() => {
+
             if (!document.hidden) {
                 launchSleigh();
             }
 
             scheduleNextSleigh();
+
         }, 6000);
+
     }
 
+
+    /* ==========================================
+       START AFTER DOM IS READY
+       ========================================== */
+
     if (document.readyState === 'loading') {
+
         document.addEventListener(
             'DOMContentLoaded',
-            init,
+            initNewYearDecor,
             { once: true }
         );
+
     } else {
-        init();
+
+        initNewYearDecor();
+
     }
 
 })();
