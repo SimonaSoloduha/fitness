@@ -382,15 +382,21 @@
            FIRST FLIGHT AFTER 6 SECONDS
            ====================================== */
 
-        window.setTimeout(() => {
-
+        function startImmediately() {
             if (!document.hidden) {
                 launchSleigh();
             }
 
             scheduleNextSleigh();
+        }
 
-        }, 6000);
+        if (reindeerImage.complete && reindeerImage.naturalWidth > 0) {
+            startImmediately();
+        } else {
+            reindeerImage.addEventListener('load', startImmediately, {
+                once: true
+            });
+        }
 
     }
 
