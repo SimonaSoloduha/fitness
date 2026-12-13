@@ -8,23 +8,37 @@ from video.forms import CHOICES_TYPES, CHOICES_BODY_PARTS
 from video.models import FitVideo, TIME_CHOICES, Trainer, Timetable
 
 
+# class AllVideos(ListView):
+#     def get(self, request):
+#         fit_videos = FitVideo.objects.filter(trainer__first_name='Simona').order_by('-created_at')
+#         times = list(zip(*TIME_CHOICES))[1]
+#         types = list(zip(*CHOICES_TYPES))[1]
+#         body_parts = list(zip(*CHOICES_BODY_PARTS))[1]
+#         trainer_choices = Trainer.objects.order_by('-first_name')
+#
+#         context = {
+#             'fit_videos': fit_videos,
+#             'trainer_choices': trainer_choices,
+#             'times': times,
+#             'types': types,
+#             'body_parts': body_parts,
+#         }
+#         return render(request, 'video/videos.html', context)
 class AllVideos(ListView):
     def get(self, request):
-        fit_videos = FitVideo.objects.filter(trainer__first_name='Simona').order_by('-created_at')
-        times = list(zip(*TIME_CHOICES))[1]
-        types = list(zip(*CHOICES_TYPES))[1]
-        body_parts = list(zip(*CHOICES_BODY_PARTS))[1]
-        trainer_choices = Trainer.objects.order_by('-first_name')
+        fit_videos = FitVideo.objects.filter(
+            trainer__first_name='Simona'
+        ).order_by('-created_at')
 
         context = {
             'fit_videos': fit_videos,
-            'trainer_choices': trainer_choices,
-            'times': times,
-            'types': types,
-            'body_parts': body_parts,
+            'trainer_choices': Trainer.objects.order_by('-first_name'),
+            'times': TIME_CHOICES,
+            'types': CHOICES_TYPES,
+            'body_parts': CHOICES_BODY_PARTS,
         }
-        return render(request, 'video/videos.html', context)
 
+        return render(request, 'video/videos.html', context)
 
 class Timetables(ListView):
     def get(self, request):

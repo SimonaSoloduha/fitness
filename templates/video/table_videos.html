@@ -2,176 +2,291 @@
 {% load static %}
 {% load i18n %}
 
-
 <div class="container mt-5">
     <div class="row">
+
+        <!-- ФИЛЬТРЫ -->
         <div class="col-md-2">
-            <section>
-                <section id="filters" data-auto-filter="true">
-                    <h5>{% trans 'Фильтровать' %}</h5>
+            <section id="filters">
 
-                    <section class="mb-4" data-filter="condition">
-                        <h6 class="font-weight-bold mb-3">{% trans 'Тип' %}</h6>
-                        {% for type in types %}
+                <h5>{% trans 'Фильтровать' %}</h5>
 
-                        <div class="form-check mb-3">
-                            <input
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    value="{{type}}"
-                                    id="{{type}}"
-                                    name="filterType"
-                            />
-                            <label class="form-check-label text-uppercase small"
-                                   for="{{type}}">
-                                {{ type }}
-                            </label>
-                        </div>
-                        {% endfor %}
+                <!-- ТИП ТРЕНИРОВКИ -->
+                <section class="mb-4">
+                    <h6 class="font-weight-bold mb-3">
+                        {% trans 'Тип' %}
+                    </h6>
 
-                    </section>
+                    {% for value, label in types %}
+                    <div class="form-check mb-3">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value="{{ value }}"
+                            id="filter-type-{{ forloop.counter }}"
+                            name="filterType"
+                        />
 
-                    <section class="mb-4">
-
-                        <h6 class="font-weight-bold mb-3">{% trans 'Группа мышц' %}</h6>
-                        {% for body_part in body_parts %}
-
-                        <div class="form-check mb-3">
-                            <input
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    value="{{body_part}}"
-                                    id="{{body_part}}"
-                                    name="filterBodyPart"
-                            />
-                            <label class="form-check-label text-uppercase small"
-                                   for="{{body_part}}">
-                                {{body_part}}
-                            </label>
-                        </div>
-                        {% endfor %}
-
-                    </section>
-                    <section class="mb-4" data-filter="size">
-
-                        <h6 class="font-weight-bold mb-3">{% trans 'Длительность' %}</h6>
-
-                        {% for time in times %}
-
-                        <div class="form-check mb-3">
-                            <input
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    value="{{time}}"
-                                    id="{{time}}"
-                                    name="filterTime"/>
-
-                            <label class="form-check-label text-uppercase small"
-                                   for="{{time}}"> {{time}} {% trans 'мин' %} </label>
-                        </div>
-
-                        {% endfor %}
-
-
-                    </section>
+                        <label
+                            class="form-check-label text-uppercase small"
+                            for="filter-type-{{ forloop.counter }}">
+                            {{ label }}
+                        </label>
+                    </div>
+                    {% endfor %}
                 </section>
+
+
+                <!-- ГРУППА МЫШЦ -->
+                <section class="mb-4">
+                    <h6 class="font-weight-bold mb-3">
+                        {% trans 'Группа мышц' %}
+                    </h6>
+
+                    {% for value, label in body_parts %}
+                    <div class="form-check mb-3">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value="{{ value }}"
+                            id="filter-body-{{ forloop.counter }}"
+                            name="filterBodyPart"
+                        />
+
+                        <label
+                            class="form-check-label text-uppercase small"
+                            for="filter-body-{{ forloop.counter }}">
+                            {{ label }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </section>
+
+
+                <!-- ДЛИТЕЛЬНОСТЬ -->
+                <section class="mb-4">
+                    <h6 class="font-weight-bold mb-3">
+                        {% trans 'Длительность' %}
+                    </h6>
+
+                    {% for value, label in times %}
+                    <div class="form-check mb-3">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            value="{{ value }}"
+                            id="filter-time-{{ forloop.counter }}"
+                            name="filterTime"
+                        />
+
+                        <label
+                            class="form-check-label text-uppercase small"
+                            for="filter-time-{{ forloop.counter }}">
+                            {{ label }} {% trans 'мин' %}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </section>
+
             </section>
         </div>
+
+
+        <!-- СПИСОК ВИДЕО -->
         <div class="col-md-10">
 
             {% if fit_videos %}
 
-            <div class="row">
+            <div class="row" id="videos-container">
 
                 {% for fit_video in fit_videos %}
 
-                <div class="col-lg-6 filterDiv {{fit_video.trainer}} {{fit_video.times}}
-                {{ fit_video.types }} {{ fit_video.body_parts }}">
+                <div
+                    class="col-lg-6 filterDiv"
+                    data-time="{{ fit_video.times }}"
+                    data-type="{{ fit_video.types }}"
+                    data-body-part="{{ fit_video.body_parts }}"
+                    data-trainer="{{ fit_video.trainer }}"
+                >
 
                     <div class="class-item align-items-center">
-                        <a href="{{ fit_video.url_youtube }}" target="_blank" class="class-item-thumbnail">
-                            <img src="/static/{{ fit_video.image }}" alt="Image">
+
+                        <!-- ПРЕВЬЮ -->
+                        <a
+                            href="{{ fit_video.url_youtube }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="class-item-thumbnail"
+                        >
+                            <img
+                                src="/static/{{ fit_video.image }}"
+                                alt="{{ fit_video }}"
+                            >
                         </a>
+
+
+                        <!-- ИНФОРМАЦИЯ -->
                         <div class="text-center mb-3 mt-3">
-                            <p class="small">{{ fit_video }}</p>
-                             <p class="small">{{ fit_video.times }} {% trans 'мин' %}</p>
+
+                            <p class="small">
+                                {{ fit_video }}
+                            </p>
+
+                            <p class="small">
+                                {{ fit_video.times }} {% trans 'мин' %}
+                            </p>
+
+
+                            <!-- ПЛАТФОРМЫ -->
                             <div class="row justify-content-center">
-                                <p><a href="{{ fit_video.url_rutube }}" target="_blank">
-                                    <i class="fa-brands blue fa-resolving"></i>
-                                </a></p>
-                                <p><a href="{{ fit_video.url_youtube }}" target="_blank">
-                                    <i class="fa-brands blue fa-youtube"></i>
-                                </a></p>
-                                <p><a href="{{ fit_video.url_vk }}" target="_blank">
-                                    <i class="fa-brands blue fa-vk"></i>
-                                </a></p>
+
+                                {% if fit_video.url_rutube %}
+                                <p>
+                                    <a
+                                        href="{{ fit_video.url_rutube }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i class="fa-brands blue fa-resolving"></i>
+                                    </a>
+                                </p>
+                                {% endif %}
+
+                                {% if fit_video.url_youtube %}
+                                <p>
+                                    <a
+                                        href="{{ fit_video.url_youtube }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i class="fa-brands blue fa-youtube"></i>
+                                    </a>
+                                </p>
+                                {% endif %}
+
+                                {% if fit_video.url_vk %}
+                                <p>
+                                    <a
+                                        href="{{ fit_video.url_vk }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        <i class="fa-brands blue fa-vk"></i>
+                                    </a>
+                                </p>
+                                {% endif %}
+
                             </div>
                         </div>
+
                     </div>
                 </div>
+
                 {% endfor %}
+
             </div>
+
+            {% else %}
+
+            <p class="text-center text-muted">
+                {% trans 'Видео пока нет' %}
+            </p>
+
             {% endif %}
 
         </div>
     </div>
 </div>
 
+
+<!-- ФИЛЬТРАЦИЯ -->
 <script>
+(function () {
+
+    function initVideoFilters() {
+
+        const filterContainer = document.getElementById('filters');
+
+        if (!filterContainer) return;
+
+        const cards = document.querySelectorAll('#videos-container .filterDiv');
+
+        const checkboxes = filterContainer.querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+        const filterMap = {
+            filterTime: 'time',
+            filterType: 'type',
+            filterBodyPart: 'bodyPart'
+        };
 
 
-var allCheckboxes = document.querySelectorAll('input[type=checkbox]');
-var allPlayers = Array.from(document.querySelectorAll('.filterDiv'));
-var checked = {};
+        function getSelected(name) {
+
+            return Array.from(
+                filterContainer.querySelectorAll(
+                    'input[name="' + name + '"]:checked'
+                )
+            ).map(function (checkbox) {
+                return checkbox.value;
+            });
+
+        }
 
 
-getChecked('filterTime');
-getChecked('filterBodyPart');
-getChecked('filterType');
-getChecked('filterTrainer');
+        function filterVideos() {
+
+            const selectedFilters = {
+                filterTime: getSelected('filterTime'),
+                filterType: getSelected('filterType'),
+                filterBodyPart: getSelected('filterBodyPart')
+            };
 
 
-Array.prototype.forEach.call(allCheckboxes, function (el) {
-  el.addEventListener('change', toggleCheckbox);
-});
+            cards.forEach(function (card) {
 
-function toggleCheckbox(e) {
-  getChecked(e.target.name);
-  setVisibility();
-}
+                let visible = true;
 
-function getChecked(name) {
-  checked[name] = Array.from(document.querySelectorAll('input[name=' + name + ']:checked')).map(function (el) {
-    return el.value;
-  });
-}
+                Object.entries(filterMap).forEach(function ([filterName, dataName]) {
 
+                    const selected = selectedFilters[filterName];
 
-function setVisibility() {
+                    // Если фильтр не выбран — не ограничиваем результаты
+                    if (selected.length === 0) return;
 
-  allPlayers.map(function (el) {
+                    // Получаем исходное значение из data-атрибута
+                    const cardValue = card.dataset[dataName] || '';
 
-      intersect = function(arr1, arr2) {
-          return arr1.filter(function(n) {
-                return arr2.indexOf(n) !== -1;
-          });
-      };
+                    // Проверяем совпадение
+                    if (!selected.includes(cardValue)) {
+                        visible = false;
+                    }
+
+                });
 
 
-    var filterTime = checked.filterTime.length ? (intersect(Array.from(el.classList), checked.filterTime)).length : true;
-    var filterBodyPart = checked.filterBodyPart.length ? (intersect(Array.from(el.classList), checked.filterBodyPart)).length : true;
-    var filterType = checked.filterType.length ? (intersect(Array.from(el.classList), checked.filterType)).length : true;
-    var filterTrainer = checked.filterTrainer.length ? (intersect(Array.from(el.classList), checked.filterTrainer)).length : true;
-    if (filterTime && filterBodyPart && filterType && filterTrainer) {
-      el.style.display = 'block';
+                card.style.display = visible ? '' : 'none';
 
-    } else {
-      el.style.display = 'none';
+            });
+
+        }
+
+
+        checkboxes.forEach(function (checkbox) {
+
+            checkbox.addEventListener('change', filterVideos);
+
+        });
+
     }
-  });
-}
 
 
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initVideoFilters);
+    } else {
+        initVideoFilters();
+    }
 
-
+})();
 </script>
