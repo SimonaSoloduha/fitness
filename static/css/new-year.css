@@ -1,223 +1,87 @@
-/* =====================================
-   SIMONA SOLODUHA — NEW YEAR DECOR
-   ===================================== */
 
-#ny-decor {
-    position: fixed;
+/* ----------------------------------------------------------
+   SMALL GOLD TWINKLES AROUND THE ORNAMENTS
+   ---------------------------------------------------------- */
+
+.ny-ornament-sparkles {
+    position: absolute;
     inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    overflow: hidden;
 }
 
-/* ОЛЕНИ И САНИ */
-
-.ny-sleigh {
+.ny-twinkle {
     position: absolute;
-    top: 13%;
-    left: -650px;
-    width: min(590px, 85vw);
-    opacity: 0;
-    filter: drop-shadow(0 4px 9px rgba(190, 145, 65, .35));
-}
-
-.ny-sleigh svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.ny-sleigh.is-flying {
-    animation: ny-fly 15s linear forwards;
-}
-
-.ny-sleigh.is-flying svg {
-    animation: ny-gallop .55s ease-in-out infinite alternate;
-}
-
-@keyframes ny-fly {
-    0% {
-        transform: translateX(0);
-        opacity: 0;
-    }
-    7% {
-        opacity: 1;
-    }
-    93% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateX(calc(100vw + 700px));
-        opacity: 0;
-    }
-}
-
-@keyframes ny-gallop {
-    from { transform: translateY(0); }
-    to { transform: translateY(-5px); }
-}
-
-/* ПОДВЕСКА С ШАРАМИ */
-
-.ny-ornaments {
-    position: absolute;
-    top: 0;
-    right: 7%;
-    width: 210px;
-    height: 180px;
-}
-
-.ny-bauble {
-    position: absolute;
-    top: 0;
-    width: 50px;
-    height: calc(var(--drop) + var(--size));
-    transform-origin: 50% 0;
-    animation: ny-swing 4s ease-in-out infinite;
-    animation-delay: var(--delay);
-}
-
-.ny-string {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    height: var(--drop);
-    width: 1px;
-    background: linear-gradient(
-        #e7d6b4,
-        #c6a05d
-    );
-}
-
-.ny-cap {
-    position: absolute;
-    top: calc(var(--drop) - 4px);
-    left: 50%;
-    width: 12px;
-    height: 8px;
-    transform: translateX(-50%);
-    background: linear-gradient(
-        90deg,
-        #94703b,
-        #f8dfa2,
-        #94703b
-    );
-    border-radius: 2px 2px 0 0;
-}
-
-.ny-orb {
-    position: absolute;
-    top: var(--drop);
-    left: 50%;
-    width: var(--size);
-    height: var(--size);
-    transform: translateX(-50%);
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.55);
-    box-shadow: 0 4px 14px rgba(0,0,0,.13);
+    background: #fff4d2;
+    box-shadow:
+        0 0 5px 2px rgba(255, 225, 160, .78),
+        0 0 13px 4px rgba(218, 172, 91, .35);
+    animation: ny-twinkle 2.8s ease-in-out infinite;
 }
 
-.ny-orb::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 16px;
-    top: 16%;
-    left: 22%;
-    border-radius: 50%;
-    background: rgba(255,255,255,.7);
-    filter: blur(2px);
+.ny-twinkle--one {
+    top: 36px;
+    left: 48px;
+    animation-delay: -.3s;
 }
 
-/* ЗОЛОТОЙ ШАР */
-
-.ny-gold .ny-orb {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #fff9db,
-        #e7c77f 25%,
-        #b17a32 65%,
-        #73501f
-    );
+.ny-twinkle--two {
+    top: 114px;
+    left: 164px;
+    width: 5px;
+    height: 5px;
+    animation-delay: -1.4s;
 }
 
-/* РОЗОВОЕ ЗОЛОТО */
-
-.ny-rose .ny-orb {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #fff0e7,
-        #dcb0a0 30%,
-        #a96d66 72%,
-        #75413f
-    );
+.ny-twinkle--three {
+    top: 12px;
+    right: 8px;
+    width: 4px;
+    height: 4px;
+    animation-delay: -.9s;
 }
 
-/* ГОЛУБОЕ ЗОЛОТО */
-
-.ny-blue .ny-orb {
-    background: radial-gradient(
-        circle at 30% 25%,
-        #ffffff,
-        #c6dce9 30%,
-        #829db5 70%,
-        #526d88
-    );
-}
-
-/* РАСПОЛОЖЕНИЕ ШАРОВ */
-
-.ny-ball-1 {
-    left: 5px;
-    --drop: 25px;
-    --size: 43px;
-    --delay: 0s;
-}
-
-.ny-ball-2 {
-    left: 80px;
-    --drop: 60px;
-    --size: 52px;
-    --delay: -.8s;
-}
-
-.ny-ball-3 {
-    left: 155px;
-    --drop: 17px;
-    --size: 36px;
-    --delay: -1.5s;
-}
-
-@keyframes ny-swing {
+@keyframes ny-twinkle {
     0%, 100% {
-        transform: rotate(-7deg);
+        opacity: .25;
+        transform: scale(.65);
     }
     50% {
-        transform: rotate(7deg);
+        opacity: 1;
+        transform: scale(1.35);
     }
 }
 
-/* МОБИЛЬНАЯ ВЕРСИЯ */
+/* ----------------------------------------------------------
+   RESPONSIVE: smaller ornaments and sleigh on phones
+   ---------------------------------------------------------- */
 
 @media (max-width: 700px) {
     .ny-sleigh {
-        top: 15%;
-        width: 90vw;
+        top: calc(var(--ny-safe-top) + 34px);
+        width: 92vw;
     }
 
     .ny-ornaments {
-        right: 2%;
-        transform: scale(.65);
+        top: calc(var(--ny-safe-top) + 3px);
+        right: 1%;
+        transform: scale(.62);
         transform-origin: top right;
     }
 }
 
-/* УМЕНЬШЕНИЕ ДВИЖЕНИЯ */
+@media (max-width: 380px) {
+    .ny-ornaments {
+        transform: scale(.52);
+    }
+}
 
+/* При системной настройке reduced motion шары остаются статичными,
+   а движущаяся GIF-упряжка не добавляется скриптом. */
 @media (prefers-reduced-motion: reduce) {
     .ny-bauble,
-    .ny-sleigh,
-    .ny-sleigh svg {
+    .ny-twinkle {
         animation: none !important;
     }
 }
